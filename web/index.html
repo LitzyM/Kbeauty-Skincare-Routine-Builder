@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K-Beauty Routine Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container">
+    <div class="titleRow">
+        <img class="logoImg" src="assets/hero.png" alt="Logo" />
+        <h1>K-Beauty Routine Builder</h1>
+    </div>
+
+
+    <p class="sub">Ingredient-based routine using skin type + concerns + AM/PM schedule.</p>
+
+    <div class="card">
+        <form id="routineForm">
+            <div class="grid">
+                <label>
+                    Age
+                    <input type="number" id="age" min="1" placeholder="e.g., 21" required />
+                </label>
+
+                <label>
+                    Skin Type
+                    <select id="skinType" required>
+                        <option value="" disabled selected>Select one</option>
+                        <option>Oily</option>
+                        <option>Dry</option>
+                        <option>Combination</option>
+                        <option>Sensitive</option>
+                    </select>
+                </label>
+
+                <label>
+                    Routine Level
+                    <select id="routineLevel" required>
+                        <option value="" disabled selected>Select one</option>
+                        <option>Minimal (3-4 steps)</option>
+                        <option>Standard (5 steps)</option>
+                        <option>Full K-Beauty (7 steps)</option>
+                    </select>
+                </label>
+            </div>
+
+            <fieldset class="fieldset">
+                <legend>Concerns (pick any)</legend>
+                <div class="checks">
+                    <label><input type="checkbox" value="Acne" /> Acne</label>
+                    <label><input type="checkbox" value="Dehydrated" /> Dehydrated</label>
+                    <label><input type="checkbox" value="Aging" /> Aging</label>
+                    <label><input type="checkbox" value="Redness" /> Redness</label>
+                    <label><input type="checkbox" value="Hyperpigmentation" /> Hyperpigmentation</label>
+                    <label><input type="checkbox" value="Oil Control" /> Oil Control</label>
+                </div>
+            </fieldset>
+
+            <button type="submit">Build My Routine</button>
+        </form>
+    </div>
+
+    <div class="results">
+        <div class="card">
+            <h2>AM Routine</h2>
+            <ol id="amOutput"></ol>
+        </div>
+
+        <div class="card">
+            <h2>PM Routine</h2>
+            <ol id="pmOutput"></ol>
+        </div>
+
+        <div class="card">
+            <h2>Weekly Plan</h2>
+            <ul id="weeklyOutput"></ul>
+        </div>
+    </div>
+
+    <p class="footer">Not medical advice. Patch test. Add one active at a time.</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  /* was: #0b0b10 */
+  background: #100914; /* very dark plum so pink pops but still "original" vibe */
+
+  color: #f2f2f7;
+  margin: 0;
+  padding: 24px;
+}
+
+.container { max-width: 980px; margin: 0 auto; }
+
+h1 { margin: 0 0 6px; font-size: 32px; }
+
+/* was: #b8b8c7 */
+.sub { margin: 0 0 18px; color: #e7cfe0; }
+
+/* Cards */
+.card {
+  /* was: #151523 */
+  background: #171022;
+
+  /* was: #2a2a3e */
+  border: 1px solid #3a2345;
+
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+
+  /* keep the same shadow style */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+label { display: grid; gap: 6px; font-size: 14px; color: #f0d9ea; }
+
+input, select {
+  /* was: #0f0f1a */
+  background: #120b1b;
+
+  /* was: #2a2a3e */
+  border: 1px solid #3a2345;
+
+  color: #f2f2f7;
+  padding: 10px 12px;
+  border-radius: 12px;
+  outline: none;
+}
+
+/* focus pink */
+input:focus, select:focus {
+  border-color: #ff6fb1;
+  box-shadow: 0 0 0 3px rgba(255, 111, 177, 0.25);
+}
+
+.fieldset {
+  margin-top: 14px;
+
+  /* was: #2a2a3e */
+  border: 1px solid #3a2345;
+
+  border-radius: 14px;
+  padding: 12px;
+}
+
+legend { color: #e7cfe0; padding: 0 6px; }
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.checks label { display: flex; align-items: center; gap: 8px; }
+
+/* make checkbox accent pink */
+.checks input { accent-color: #ff6fb1; }
+
+button {
+  margin-top: 14px;
+  width: 100%;
+  border: none;
+
+  /* was: #6a5cff */
+  background: #ff6fb1;
+
+  color: #1a0f1f;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover { filter: brightness(1.06); }
+
+.results { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.results .card:nth-child(3) { grid-column: 1 / -1; }
+
+ol, ul { margin: 10px 0 0; padding-left: 18px; color: #f6e9f3; }
+
+.footer { color: #d6b9cb; margin-top: 10px; font-size: 13px; }
+
+/* ===== Logo (tiny addition, no layout changes) ===== */
+.titleRow{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.logo{
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #3a2345;
+  background: linear-gradient(135deg, rgba(255,111,177,0.25), rgba(255,255,255,0.04));
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.logo svg{
+  display: block;
+}
+
+@media (max-width: 800px) {
+  .grid { grid-template-columns: 1fr; }
+  .checks { grid-template-columns: 1fr 1fr; }
+  .results { grid-template-columns: 1fr; }
+}
+.titleRow{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+}
+
+.logoImg{
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #3a2345; /* can be pink-ish later */
+}
